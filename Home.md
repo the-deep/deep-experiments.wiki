@@ -1,5 +1,9 @@
 Welcome to the deep-experiments wiki!
 
+## Documents
+
+* [Flow chart of classification approaches](https://whimsical.com/deepl-flow-WkBbeVddpVAfB4JKnbPJVh): A high-level overview of different use cases and different solutions we sketched based on text classification techniques.
+
 ## Glossary
 
 ### Data
