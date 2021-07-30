@@ -24,7 +24,9 @@ Welcome to the deep-experiments wiki!
 
 * `Off-entry` classification: Text classification over a document without any supervised text localization information. A prominent example is `sentence-based` classification, where the document is tokenized w.r.t. sentences for the classification task.
 
-* `Entry extraction`: Localization of entries over a document.
+* `Entry extraction`: Identification of the locations of entries within the document.
+
+* Off-entry `threshold calibration`: TO DO
 
 ### Models
 
