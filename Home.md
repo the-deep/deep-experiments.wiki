@@ -14,6 +14,6 @@ Welcome to the deep-experiments wiki!
 
 * `On-entry` classification: Text classification task over a (highlighted) text excerpt or an entry. 
 
-* `Off-entry` classification: Text classification task over a document without any supervised text localization information. A prominent example is `sentence-based classification, where the document is tokenized w.r.t. sentences for the classification task.
+* `Off-entry` classification: Text classification task over a document without any supervised text localization information. A prominent example is `sentence-based` classification, where the document is tokenized w.r.t. sentences for the classification task.
 
 * `Gandalf` (binary filter):  A sentence-based filter network discarding sentences that do not contain any relevant information for entry formation.
