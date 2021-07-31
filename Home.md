@@ -26,7 +26,7 @@ Welcome to the deep-experiments wiki!
 
 * `Entry extraction`: Identification of the locations of entries within the document.
 
-* Off-entry `threshold calibration`: TO DO
+* On-to-off-entry `threshold calibration`: Finding working thresholds for *off-entry prediction* of a classifier trained on *on-entry dataset*. 
 
 ### Models
 
