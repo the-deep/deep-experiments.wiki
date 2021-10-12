@@ -24,3 +24,9 @@
   * Data augmentation by changing the numbers
   * __Action__: change numbers and dates to meta-tags (special token)
   * __Action__: simple NER for numbers and dates
+* Processing feedback of online testing env
+  * Impact on people -> data-based solution?
+  * Measure how much we are better than the first round?
+  * National vs international vs local response
+    * __Action__: Capacities & Response as a separate tag
+    * UX-based solutions? (->JB?)
