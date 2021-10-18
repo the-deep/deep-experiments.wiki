@@ -44,8 +44,8 @@ Welcome to the deep-experiments wiki!
 * In the end, each augmented entry takes the entry_id of the original sentence. We do this to avoid bias and so that one entry (original + translated) are all either in the training or the test set.
 
 * The main idea of data augmentation is to translate each these three languages to the two others. More specifically, we translate:
-&emsp; - english entries to french and spanish.
-&emsp; - french entries to english and spanish.
+&emsp; - english entries to french and spanish.  
+&emsp; - french entries to english and spanish.  
 &emsp; - spanish entries to french and english.
 
 * For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models).  
