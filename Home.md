@@ -6,14 +6,15 @@ Welcome to the deep-experiments wiki!
 
 ## Glossary
 ### 1) Summary:
-> Data
-> > General information
-> > Data augmentation
-> > Data used for testing
-> Modelling
-> > General strategies
-> > Modelling using deep pretrained transformers
-> > Modelling for gelocation
+> I) Data  
+> > 1) General information  
+> > 2) Data augmentation  
+> > 3) Data used for testing  
+
+> II) Modelling  
+> > 1) General strategies  
+> > 2) Modelling using deep pretrained transformers  
+> > 3) Modelling for geolocation  
 
 ### 2) Words definition used later:
 * `tag`: different sections taggers work on: 8 listed above
