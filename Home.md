@@ -24,7 +24,7 @@ Welcome to the deep-experiments wiki!
 &emsp; - `severity`:  
 &emsp; - `geolocation`: 
 
-* Each tag is treated alone. One model is 
+* Different tags are treated independently one from another. One model is trained alone for each different tag.
 ### 2) Words definition used later:
 * `tag`: different sections taggers work on: 8 listed above
 * `subtag`: all the possible items a tagger can select inside a specific tag
