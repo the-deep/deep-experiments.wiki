@@ -1,6 +1,6 @@
 Welcome to the deep-experiments wiki!
 
-## Summary:
+## Summary
 > I) Data  
 > > 1) General information  
 > > 2) Data augmentation  
@@ -11,7 +11,7 @@ Welcome to the deep-experiments wiki!
 > > 2) Modelling using deep pretrained transformers  
 > > 3) Modelling for geolocation  
 
-## Words definition used later:
+## Words definition used later
 * `tag`: different sections taggers work on: 8 listed above
 * `subtag`: all the possible items a tagger can select inside a specific tag
 
