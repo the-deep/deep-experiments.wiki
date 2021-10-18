@@ -1,11 +1,6 @@
 Welcome to the deep-experiments wiki!
 
-## Documents
-
-* [Flow chart of classification approaches](https://whimsical.com/deepl-flow-WkBbeVddpVAfB4JKnbPJVh): A high-level overview of different use cases and different solutions we sketched based on text classification techniques.
-
-## Glossary
-### 1) Summary:
+## Summary:
 > I) Data  
 > > 1) General information  
 > > 2) Data augmentation  
@@ -16,7 +11,7 @@ Welcome to the deep-experiments wiki!
 > > 2) Modelling using deep pretrained transformers  
 > > 3) Modelling for geolocation  
 
-### 2) Words definition used later:
+## Words definition used later:
 * `tag`: different sections taggers work on: 8 listed above
 * `subtag`: all the possible items a tagger can select inside a specific tag
 
