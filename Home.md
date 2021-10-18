@@ -8,7 +8,7 @@ Welcome to the deep-experiments wiki!
 
 ## Data
 ### 1) General informations:
-* The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ... entries, fetched from .... analysis frameworks.  
+* The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ...... entries, fetched from ..... analysis frameworks.  
 
 * We work with 8 tags overall:  
 &emsp; - 3 primary tags: `sectors`, `subpillars_2d`, `subppillars_1d`  
@@ -46,6 +46,17 @@ Before using transformers, we tried to train models using fastext or NER models 
 &emsp; - <ins>good performance</ins>: in order for it to be useful, the model needs to be performant  
 &emsp; - <ins>fast predictions</ins>: the main goal of the modelling is to give live predictions to taggers while they are working on tagging. Speed is critical in this case and the faster the model the better.  
 * We chose the transformer `microsoft/xtremedistil-l6-h256-uncased`. Here is the model architecture:
+<img src=https://github.com/the-deep/deep-experiments/blob/main/photos/model_architecture.jpg width="400" height="400">  
+
+#### iii) metrics
+In order to introduce the least bias possible to users (users seeing a false prediction (False Positives) and assuming it is right), we want to favor precision more than recall. We also want our recall not to be too low. To achieve this, we fix the main metric as the beta f1 score, with beta=........ .
+
+#### iii) Automatic threshold tuning
+After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
+&emsp; - maximizes the beta f1 score for each sub-tag  
+&emsp; - avoid selecting an outlier threshold
+For each subtag, the threshold satisfies the following equation:  
+EQUATION TO BE ADDED !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 #### iii) Models staging and deployment:
 
 The models are staged in MLflow and stored in Amazon Web Services (AWS). Two flavors were possible to use while staging: the `pytorch flavor` or the `pyfunc flavor`. We kept the pytorch flavor since it allowed us to deploy models using CPU.
