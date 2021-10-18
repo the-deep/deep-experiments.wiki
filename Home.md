@@ -86,8 +86,7 @@ In order to introduce the least bias possible to users (users seeing a false pre
 After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
 &emsp; - maximizes the beta f1 score for each sub-tag  
 &emsp; - avoid selecting an outlier threshold
-For each subtag, the threshold satisfies the following equation:  
-EQUATION TO BE ADDED !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 #### iii) Models staging and deployment:
 
 The models are staged in MLflow and stored in Amazon Web Services (AWS). Two flavors were possible to use while staging: the `pytorch flavor` or the `pyfunc flavor`. We kept the pytorch flavor since it allowed us to deploy models using CPU.
