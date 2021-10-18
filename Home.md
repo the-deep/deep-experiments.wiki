@@ -28,8 +28,8 @@ Welcome to the deep-experiments wiki!
 * The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ...... entries, fetched from ..... analysis frameworks.  
 
 * We work with 8 tags overall:  
-&emsp; - 3 primary tags: `sectors`, `subpillars_2d`, `subppillars_1d`  
-&emsp; - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
+     - 3 primary tags: `sectors`, `subpillars_2d`, `subppillars_1d`  
+     - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
 
 * Different tags are treated independently one from another. One model is trained alone for each different tag.
 ### 2) Data augmentation
@@ -43,10 +43,10 @@ Welcome to the deep-experiments wiki!
     - More overall data for training
 * In the end, each augmented entry takes the entry_id of the original sentence. We do this to avoid bias and so that one entry (original + translated) are all either in the training or the test set.
 
-* The main idea of data augmentation is to translate each these three languages to the two others. More specifically, we translate:
-&emsp; - english entries to french and spanish.  
-&emsp; - french entries to english and spanish.  
-&emsp; - spanish entries to french and english.
+* The main idea of data augmentation is to translate each these three languages to the two others. More specifically, we translate:  
+   - english entries to french and spanish.  
+   - french entries to english and spanish.  
+   - spanish entries to french and english.
 
 * For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models).  
  
@@ -61,23 +61,23 @@ Welcome to the deep-experiments wiki!
 
 ### 3) Data used for testing
 For proper assessment of models, we create the test set so that it follows the following criteria:  
-&emsp; i) stratified train test splitting of positive examples: For each tag, the distribution of subtags must be the same across the train and the test set.  
-&emsp; ii) fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset.
+     - stratified train test splitting of positive examples: For each tag, the distribution of subtags must be the same across the train and the test set.  
+     - fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset.
 
 ## Modelling
 ### 1) General strategies
 * Overall, we have two different classification strategies depending on the tags:  
-&emsp; i) (multi-label or single-label) classification using deep pretrained transformer: `sectors`, `subpillars_2d`, `subppillars_1d`, `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`.  
-&emsp; ii) Named Entity Recognition to detect specific words (location names) in entry: `geolocation`.
+     - (multi-label or single-label) classification using deep pretrained transformer: `sectors`, `subpillars_2d`, `subppillars_1d`, `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`.  
+     - ii) Named Entity Recognition to detect specific words (location names) in entry: `geolocation`.
 
 ### 2) Modelling using deep pretrained transformers:
 #### i) Preliminary work:
 Before using transformers, we tried to train models using fastext or NER models (for example for `demoraphic_groups`: detecting key words then classifying according to them yielded bad results)
 #### ii) Models architecture:
 * **Transformer choosing process**: The transformer had to fulfill some criteria:  
-&emsp; - <ins>multilingual</ins>: it needs to work for different languages  
-&emsp; - <ins>good performance</ins>: in order for it to be useful, the model needs to be performant  
-&emsp; - <ins>fast predictions</ins>: the main goal of the modelling is to give live predictions to taggers while they are working on tagging. Speed is critical in this case and the faster the model the better.  
+     - <ins>multilingual</ins>: it needs to work for different languages  
+     - <ins>good performance</ins>: in order for it to be useful, the model needs to be performant  
+     - <ins>fast predictions</ins>: the main goal of the modelling is to give live predictions to taggers while they are working on tagging. Speed is critical in this case and the faster the model the better.  
 * We chose the transformer `microsoft/xtremedistil-l6-h256-uncased`. Here is the model architecture:
 <img src=https://github.com/the-deep/deep-experiments/blob/main/photos/model_architecture.jpg width="400" height="400">  
 
@@ -85,9 +85,9 @@ Before using transformers, we tried to train models using fastext or NER models 
 In order to introduce the least bias possible to users (users seeing a false prediction (False Positives) and assuming it is right), we want to favor precision more than recall. We also want our recall not to be too low. To achieve this, we fix the main metric as the beta f1 score, with beta=........ .
 
 #### iii) Automatic threshold tuning
-After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
-&emsp; - maximizes the beta f1 score for each sub-tag  
-&emsp; - avoid selecting an outlier threshold
+* After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
+     - maximizes the beta f1 score for each sub-tag  
+     - avoid selecting an outlier threshold
 
 #### iii) Models staging and deployment:
 
