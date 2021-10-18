@@ -5,6 +5,14 @@ Welcome to the deep-experiments wiki!
 * [Flow chart of classification approaches](https://whimsical.com/deepl-flow-WkBbeVddpVAfB4JKnbPJVh): A high-level overview of different use cases and different solutions we sketched based on text classification techniques.
 
 ## Glossary
+### 1) Summary:
+
+### 2) Words definition used later:
+* `tag`: different sections taggers work on: 8 listed above
+* `subtag`: all the possible items a tagger can select inside a specific tag
+
+* `positive examples`: entries where taggers chose at least one subtag for a specific tag. **One entry can be considered as a positive example for one tag but not for another one**
+* `negative examples`: entries where the tagger did not choose any subtag and that belong to a lead where there is at least one positive tag (leads not tagged at all for a specific tag are not considered to be negative entries). Just like for `positive examples`, **one entry can be considered as a negative example for one tag but not for another one**
 
 ## Data
 ### 1) General informations:
@@ -29,14 +37,31 @@ Welcome to the deep-experiments wiki!
 
 ### 3) Data augmentation
 
+* The dataset consists of mainly three languages: english (...\%), french (...\%), spanish (...\%). 
+#### i) Data augmentation using basic techniques:
+* Using basic data augmentation techniques (random swapping, random synonym changes) did not yield any improvement to results.
+#### ii) Data augmentation by translation:
+* Performing data augmentation with translation has two advantages:
+    - The models learn to perform well on the three languages.
+    - More overall data for training
+* In the end, each augmented entry takes the entry_id of the original sentence. We do this to avoid bias and so that one entry (original + translated) are all either in the training or the test set.
 
+* The main idea of data augmentation is to translate each these three languages to the two others. More specifically, we translate:
+&emsp; - english entries to french and spanish.
+&emsp; - french entries to english and spanish.
+&emsp; - spanish entries to french and english.
 
-### 2) Words definition used later:
-* `tag`: different sections taggers work on: 8 listed above
-* `subtag`: all the possible items a tagger can select inside a specific tag
+* For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models)  
+ 
+|                               |       pros       |   cons     |
+|-------------------------------|------------------------------------------------|--------------------------------------------------------------------------------|
+| Google sheets translation     | free                                           | data needs to be processed with chunks (otherwise the google sheets crashes) |
+|                               | predictions generated faster                   | not automated: data needs to be uploaded to the drive then manually saved    |
+| pretrained translation models | Can translate all the data with one script     | costy: needs use of GPU                                                               |
+|                               | Data gets downloaded and stored automatically  | slow compared to the first option         |
 
-* `positive examples`: entries where taggers chose at least one subtag for a specific tag. **One entry can be considered as a positive example for one tag but not for another one**
-* `negative examples`: entries where the tagger did not choose any subtag and that belong to a lead where there is at least one positive tag (leads not tagged at all for a specific tag are not considered to be negative entries). Just like for `positive examples`, **one entry can be considered as a negative example for one tag but not for another one**
+* We chose the first option (translating with google sheets), especially for time and money saving. 
+
 ## Modelling
 ### 1) General strategies
 * Overall, we have two different classification strategies depending on the tags:  
