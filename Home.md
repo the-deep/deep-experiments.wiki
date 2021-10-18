@@ -6,28 +6,34 @@ Welcome to the deep-experiments wiki!
 
 ## Glossary
 
-### Data
+## Data
 
-* `Entry`: A text excerpt associated with some tags from analysis frameworks in the DEEP system.
+* The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ... entries, fetched from .... analysis frameworks.  
 
-* `Sector`: 
+* We work with 8 tags overall:  
+&emsp; - 3 primary tags: `sectors`, `subpillars_2d`, `subppillars_1d`  
+&emsp; - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
 
-* `1D Tag`: 
+* We give some short definitions of each tag:  
+&emsp; - `sectors`:  
+&emsp; - `subpillars_2d`:  
+&emsp; - `subppillars_1d`:  
+&emsp; - `affected_groups`:  
+&emsp; - `demographic_groups`:  
+&emsp; - `specific_needs_groups`:  
+&emsp; - `severity`:  
+&emsp; - `geolocation`: 
+## Modelling
+### 1) General strategies
+* Overall, we have two different classification strategies depending on the tags:  
+&emsp; i) (multi-label or single-label) classification using deep pretrained transformer: `sectors`, `subpillars_2d`, `subppillars_1d`, `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`.  
+&emsp; ii) Named Entity Recognition to detect specfic words (location names) in entry: `geolocation`
+### 2) Modelling using deep pretrained transformers:
 
-* `2D Tag`: 
+### 3) Modelling for gelocation:
 
-* `Secondary Tags`: 
-
-### Tasks
-
-* `On-entry` classification: Text classification over a (highlighted) text excerpt or an entry. 
-
-* `Off-entry` classification: Text classification over a document without any supervised text localization information. A prominent example is `sentence-based` classification, where the document is tokenized w.r.t. sentences for the classification task.
-
-* `Entry extraction`: Identification of the locations of entries within the document.
-
-* On-to-off-entry `threshold calibration`: Finding working thresholds for *off-entry prediction* of a classifier trained on *on-entry dataset*. 
-
-### Models
-
-* `Gandalf` (binary filter):  A sentence-based filter network discarding sentences that do not contain any relevant information for entry formation.
+For this task, we do two steps:  
+&emsp; i) Detect geolocations using the spacy pretrained model `xx_ent_wiki_sm`. It has tow advantages:  
+&emsp; &emsp; - It is multilingual, so it has the advantage of detecting places names in different languages.  
+&emsp; &emsp; - The model is small, so it yields predictions in an acceptable time.  
+&emsp; ii) post-process predictions: We only keep the locations present in the DEEP database.
