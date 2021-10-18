@@ -22,20 +22,8 @@ Welcome to the deep-experiments wiki!
 &emsp; - 3 primary tags: `sectors`, `subpillars_2d`, `subppillars_1d`  
 &emsp; - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
 
-* We give some short definitions of each tag:  
-&emsp; - `sectors`:  
-&emsp; - `subpillars_2d`:  
-&emsp; - `subppillars_1d`:  
-&emsp; - `affected_groups`:  
-&emsp; - `demographic_groups`:  
-&emsp; - `specific_needs_groups`:  
-&emsp; - `severity`:  
-&emsp; - `geolocation`: 
-
 * Different tags are treated independently one from another. One model is trained alone for each different tag.
-### 2) Subtags distributions in data
-
-### 3) Data augmentation
+### 2) Data augmentation
 
 * The dataset consists of mainly three languages: english (...\%), french (...\%), spanish (...\%). 
 #### i) Data augmentation using basic techniques:
@@ -57,11 +45,15 @@ Welcome to the deep-experiments wiki!
 |-------------------------------|------------------------------------------------|--------------------------------------------------------------------------------|
 | Google sheets translation     | free                                           | data needs to be processed with chunks (otherwise the google sheets crashes) |
 |                               | predictions generated faster                   | not automated: data needs to be uploaded to the drive then manually saved    |
-| pretrained translation models | Can translate all the data with one script     | costy: needs use of GPU                                                               |
+| pretrained translation models | Can translate all the data with one script     | costly: needs use of GPU                                                               |
 |                               | Data gets downloaded and stored automatically  | slow compared to the first option         |
 
 * We chose the first option (translating with google sheets), especially for time and money saving. 
 
+### 3) Data used for testing
+For proper assessment of models, we create the test set so that it follows the following criteria:  
+&emsp; i) stratified train test splitting of positive examples: For each tag, the distribution of subtags must be the same across the train and the test set.  
+&emsp; ii) fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset
 ## Modelling
 ### 1) General strategies
 * Overall, we have two different classification strategies depending on the tags:  
