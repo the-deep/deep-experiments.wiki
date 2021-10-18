@@ -6,6 +6,14 @@ Welcome to the deep-experiments wiki!
 
 ## Glossary
 ### 1) Summary:
+> Data
+> > General information
+> > Data augmentation
+> > Data used for testing
+> Modelling
+> > General strategies
+> > Modelling using deep pretrained transformers
+> > Modelling for gelocation
 
 ### 2) Words definition used later:
 * `tag`: different sections taggers work on: 8 listed above
@@ -15,7 +23,7 @@ Welcome to the deep-experiments wiki!
 * `negative examples`: entries where the tagger did not choose any subtag and that belong to a lead where there is at least one positive tag (leads not tagged at all for a specific tag are not considered to be negative entries). Just like for `positive examples`, **one entry can be considered as a negative example for one tag but not for another one**
 
 ## Data
-### 1) General informations:
+### 1) General information:
 * The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ...... entries, fetched from ..... analysis frameworks.  
 
 * We work with 8 tags overall:  
@@ -39,7 +47,7 @@ Welcome to the deep-experiments wiki!
 &emsp; - french entries to english and spanish.
 &emsp; - spanish entries to french and english.
 
-* For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models)  
+* For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models).  
  
 |                               |       pros       |   cons     |
 |-------------------------------|------------------------------------------------|--------------------------------------------------------------------------------|
@@ -53,12 +61,13 @@ Welcome to the deep-experiments wiki!
 ### 3) Data used for testing
 For proper assessment of models, we create the test set so that it follows the following criteria:  
 &emsp; i) stratified train test splitting of positive examples: For each tag, the distribution of subtags must be the same across the train and the test set.  
-&emsp; ii) fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset
+&emsp; ii) fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset.
+
 ## Modelling
 ### 1) General strategies
 * Overall, we have two different classification strategies depending on the tags:  
 &emsp; i) (multi-label or single-label) classification using deep pretrained transformer: `sectors`, `subpillars_2d`, `subppillars_1d`, `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`.  
-&emsp; ii) Named Entity Recognition to detect specific words (location names) in entry: `geolocation`
+&emsp; ii) Named Entity Recognition to detect specific words (location names) in entry: `geolocation`.
 
 ### 2) Modelling using deep pretrained transformers:
 #### i) Preliminary work:
