@@ -4,7 +4,7 @@
 
 * :two_women_holding_hands: [Meetings](https://github.com/the-deep/deep-experiments/wiki/Meetings)
 
-### Products
+### Quick Links
 
 * :octopus: [The DEEP](https://beta.thedeep.io/)
 * :flags: [Online Testing Env](http://onlinetest-env.eba-afabukdq.us-east-1.elasticbeanstalk.com/)
