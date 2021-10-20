@@ -1,6 +1,8 @@
 ## 1. Details
 
-**Date**: 20.10.2021, 16:30-17:25 CEST
+* **Date**: 20.10.2021
+* **Time**: 16:30-17:25 CEST
+* **Location**: Google Meet
 
 ### Participants
 
