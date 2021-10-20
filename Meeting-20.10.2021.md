@@ -1,6 +1,6 @@
 ## 1. Details
 
-**Date**: 20.10.2021
+**Date**: 20.10.2021, 16:30-17:25 CEST
 
 ### Participants
 
