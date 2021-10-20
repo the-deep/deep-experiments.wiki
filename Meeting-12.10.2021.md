@@ -1,5 +1,22 @@
+## 1. Details
 
-### Discussions
+* **Date**: 12.10.2021
+* **Time**: 10:00-13:00 CEST
+* **Location**: ImpactHub Lausanne + Google Meet
+
+### Participants
+
+* Jean-Baptiste
+* Abdullah
+* Navid
+* Nicolo
+* Stefano
+* Ewan
+* Selim
+* Oguz
+
+
+## 2. Discussions
 
 * Review of the labels and our classification approach
 * Standard vs Parallel MLP vs hierarchy MLP
