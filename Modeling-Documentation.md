@@ -1,14 +1,15 @@
 
-## Summary
-> I) Data  
-> > 1) General information  
-> > 2) Data augmentation  
-> > 3) Data used for testing  
+## Index
+**1.** [Data](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#data)  
+  * **1.1.** [General information](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#1-general-information) 
+  * **1.2.** [Data augmentation](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#2-data-augmentation)
+  * **1.3.** [Data used for testing](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#3-data-used-for-testing)  
 
-> II) Modelling  
-> > 1) General strategies  
-> > 2) Modelling using deep pretrained transformers  
-> > 3) Modelling for geolocation  
+**2.** [Modelling](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#modelling)
+  * **2.1.** [General strategies](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#1-general-strategies)
+  * **2.2.** [Modelling using deep pretrained transformers](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#2-modelling-using-deep-pretrained-transformers)
+  * **2.3.** [Modelling for geolocation](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#3-modelling-for-gelocation)
+
 
 ## Words definition used later
 * `tag`: different sections taggers work on: 8 listed above
@@ -17,8 +18,9 @@
 * `positive examples`: entries where taggers chose at least one subtag for a specific tag. **One entry can be considered as a positive example for one tag but not for another one**
 * `negative examples`: entries where the tagger did not choose any subtag and that belong to a lead where there is at least one positive tag (leads not tagged at all for a specific tag are not considered to be negative entries). Just like for `positive examples`, **one entry can be considered as a negative example for one tag but not for another one**
 
-## Data
-### 1) General information:
+## 1. Data
+
+### 1.1. General information:
 * The training data is data collected from tags retrieved from the DEEP platform. Overall, we have ...... entries, fetched from ..... analysis frameworks.  
 
 * We work with 8 tags overall:  
@@ -26,7 +28,7 @@
      - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
 
 * Different tags are treated independently one from another. One model is trained alone for each different tag.
-### 2) Data augmentation
+### 1.2. Data augmentation
 
 * The dataset consists of mainly three languages: english (...\%), french (...\%), spanish (...\%). 
 #### i) Data augmentation using basic techniques:
@@ -53,18 +55,18 @@
 
 * We chose the first option (translating with google sheets), especially for time and money saving. 
 
-### 3) Data used for testing
+### 1.3. Data used for testing
 For proper assessment of models, we create the test set so that it follows the following criteria:  
      - stratified train test splitting of positive examples: For each tag, the distribution of subtags must be the same across the train and the test set.  
      - fixed proportion of negative examples for each tag: the proportion of negative examples in the test set has to follow the distribution of negative examples in the whole dataset.
 
-## Modelling
-### 1) General strategies
+## 2. Modelling
+### 2.1. General strategies
 * Overall, we have two different classification strategies depending on the tags:  
      - (multi-label or single-label) classification using deep pretrained transformer: `sectors`, `subpillars_2d`, `subppillars_1d`, `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`.  
      - ii) Named Entity Recognition to detect specific words (location names) in entry: `geolocation`.
 
-### 2) Modelling using deep pretrained transformers:
+### 2.2. Modelling using deep pretrained transformers:
 #### i) Preliminary work:
 Before using transformers, we tried to train models using fastext or NER models (for example for `demoraphic_groups`: detecting key words then classifying according to them yielded bad results)
 #### ii) Models architecture:
@@ -87,7 +89,7 @@ In order to introduce the least bias possible to users (users seeing a false pre
 
 The models are staged in MLflow and stored in Amazon Web Services (AWS). Two flavors were possible to use while staging: the `pytorch flavor` or the `pyfunc flavor`. We kept the pytorch flavor since it allowed us to deploy models using CPU.
 
-### 3) Modelling for gelocation:
+### 2.3. Modelling for gelocation:
 
 For this task, we do two steps:  
 &emsp; i) Detect geolocations using the spacy pretrained model `xx_ent_wiki_sm`. It has tow advantages:  
