@@ -11,8 +11,9 @@
 
 ## 2. Agenda
 
-* **2.1.** Goal 1
-* **2.2.** Goal 2
+* **2.1.** Discuss what does it mean to omit leads without any positive tag (for secondary)?
+* **2.2.** Discuss what are the decisions on `cross` and entries with tags that did not map to anything
+* **2.3.** Discuss DEEPL deployment data schema + strategy going forward 
 
 ## 3. Discussion
 
