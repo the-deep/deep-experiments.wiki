@@ -78,8 +78,21 @@ Before using transformers, we tried to train models using fastext or NER models 
 <img src=https://github.com/the-deep/deep-experiments/blob/main/photos/model_architecture.jpg width="400" height="400">  
 
 #### iii) metrics
-In order to introduce the least bias possible to users (users seeing a false prediction (False Positives) and assuming it is right), we want to favor precision more than recall. We also want our recall not to be too low. To achieve this, we fix the main metric as the beta f1 score, with beta=........ .
-
+* We want to understand the models' performances for predicted tags as well as not predicted tags. For this purpose, we use the following metrics:  
+&emsp; i) f1 score:  
+&emsp; &emsp; - `1_f1_score` f1 score for labels the model classified as True.  
+&emsp; &emsp; - `0_f1_score` f1 score for labels the model classified as False.  
+&emsp; &emsp; - `macro_f1_score` arithmetic mean of the `1_f1_score` and `0_f1_score`.  
+&emsp; ii) precision score:  
+&emsp; &emsp; - `1_precision` precision score for labels the model classified as True.  
+&emsp; &emsp; - `0_precision` precision score for labels the model classified as False.  
+&emsp; &emsp; - `macro_precision` arithmetic mean of the `1_precision_score` and `0_precision_score`.  
+&emsp; iii) recall score:  
+&emsp; &emsp; - `1_recall` recall score for labels the model classified as True.  
+&emsp; &emsp; - `0_recall` recall score for labels the model classified as False.  
+&emsp; &emsp; - `macro_recall` arithmetic mean of the `1_recall_score` and `0_recall_score`.  
+&emsp; iv) `hamming_loss`: to have an insight on the fraction of the wrong labels to the total number of labels.  
+&emsp; v) `zero_one_loss`  
 #### iii) Automatic threshold tuning
 * After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
      - maximizes the beta f1 score for each sub-tag  
