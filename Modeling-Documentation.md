@@ -1,4 +1,4 @@
-This document is related to the deep modelling part: the objective of the project is to create a model that, given a sentence, does a [multi-label classification](https://en.wikipedia.org/wiki/Multi-label_classification) of different tags used in the humanitarian sector. The model's main objective is to assist taggers in the process of tagging documents in the [DEEP](https://thedeep.io/).  
+This document is related to the deep modelling part: the objective of the project is to create a model that, given a sentence, does a [multi-label classification](https://en.wikipedia.org/wiki/Multi-label_classification) of different tags used in the humanitarian sector. The model's main objective is to assist taggers in the process of tagging documents in the [DEEP](https://thedeep.io/) as part of the secondary data analysis.  
 
 ## Index
 **1.** [Data](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#data)  
