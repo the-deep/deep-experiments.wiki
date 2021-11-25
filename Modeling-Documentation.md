@@ -29,7 +29,7 @@ This document is related to the deep modelling part: the objective of the projec
      - 5 secondary tags: `affected_groups`, `demographic_groups`, `specific_needs_groups`, `severity`, `geolocation`
 
 * Different tags are treated independently one from another. One model is trained alone for each different tag.
-### 1.2. Data augmentation
+### 1.2. [Data augmentation](https://en.wikipedia.org/wiki/Data_augmentation)
 
 * The dataset consists of mainly three languages: english (...\%), french (...\%), spanish (...\%). 
 #### i) Data augmentation using basic techniques:
@@ -45,7 +45,7 @@ This document is related to the deep modelling part: the objective of the projec
    - french entries to english and spanish.  
    - spanish entries to french and english.
 
-* For translating, we had two options: using google sheets for translation or using some pretrained translation models (main examples with Helsinky translation models). We went for the first option as it was free and faster. 
+* For translating, we had two options: using google translation or using some pretrained translation models (main examples with [Helsinky translation models](https://huggingface.co/Helsinki-NLP)). We went for the first option as it was free and faster. 
  
 ### 1.3. Data used for testing
 For proper assessment of models, we create the test set so that it follows the following criteria:  
@@ -85,19 +85,19 @@ Before using transformers, we tried to train models using [fastext](https://fast
 &emsp; &emsp; - `macro_recall` arithmetic mean of the `1_recall_score` and `0_recall_score`.  
 &emsp; iv) `hamming_loss`: to have an insight on the fraction of the wrong labels to the total number of labels.  
 &emsp; v) `zero_one_loss`  
-#### iii) Automatic threshold tuning
+#### iii) [threshold tuning](https://deepchecks.com/glossary/classification-threshold/)
 * After performing the training, the threshold is the value of the minimum probability for which a tag is selected. Since the distribution of subtags is different in our data, we implemented a method to select the threshold that:  
      - maximizes the beta f1 score for each sub-tag  
      - avoid selecting an outlier threshold
 
 #### iii) Models staging and deployment:
 
-The models are staged in MLflow and stored in Amazon Web Services (AWS). Two flavors were possible to use while staging: the `pytorch flavor` or the `pyfunc flavor`. We kept the pytorch flavor since it allowed us to deploy models using CPU.
+The models are staged in [MLflow](https://mlflow.org/) and stored in Amazon Web Services (AWS). Two flavors were possible to use while staging: the [`pytorch flavor`](https://www.mlflow.org/docs/latest/python_api/mlflow.pytorch.html) or the [`pyfunc flavor`](https://www.mlflow.org/docs/latest/python_api/mlflow.pyfunc.html). We kept the pytorch flavor since it allowed us to deploy models using CPU.
 
 ### 2.3. Modelling for gelocation:
 
 For this task, we do two steps:  
-&emsp; i) Detect geolocations using the spacy pretrained model `xx_ent_wiki_sm`. It has tow advantages:  
+&emsp; i) Detect geolocations using the [spacy](https://spacy.io/) pretrained model `xx_ent_wiki_sm`. It has tow advantages:  
 &emsp; &emsp; - It is multilingual, so it has the advantage of detecting places names in different languages.  
 &emsp; &emsp; - The model is small, so it yields predictions in an acceptable time.  
 &emsp; ii) post-process predictions: We only keep the locations present in the DEEP database.
