@@ -1,5 +1,5 @@
 This document relates to the NLP modeling process for DEEP. 
-The aim of this project is to create a model for [multi-label classification](https://en.wikipedia.org/wiki/Multi-label_classification) to  to assist taggers in the process of tagging documents in the [DEEP](https://thedeep.io/) as part of the qualitative data analysis.  
+The aim of this project is to create a model for [multi-label classification](https://en.wikipedia.org/wiki/Multi-label_classification) to   assist taggers in the process of tagging documents in the [DEEP](https://thedeep.io/) as part of the qualitative data analysis.  
 
 ## Index
 **1.** [Data](https://github.com/the-deep/deep-experiments/wiki/Modeling-Documentation#data)  
