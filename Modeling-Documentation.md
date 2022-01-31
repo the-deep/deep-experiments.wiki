@@ -72,7 +72,7 @@ they are working on tagging. Speed is critical in this case and the faster the m
 * We use the transformer [`microsoft/xtremedistil-l6-h256-uncased`](https://huggingface.co/microsoft/xtremedistil-l6-h256-uncased) as a backbone. We also do multitask learning on some classification tasks using the last hidden states. 
 The general architecture of the endpoint is the following:
 
-<img src=https://github.com/the-deep/deep-experiments/blob/main/photos/models_final.png width=300 depth=150>  
+<img src=https://github.com/the-deep/deep-experiments/raw/modelling_experiments/photos/models_final.png width=3000 depth=1500>  
 
 * We overall train three independent models: one for `sectors`,one for `subpillars` and one for `secondary tags`. The `sectors` is trained without multitask learning on different data (we don't train on entries containing the `Cross` tag because it can false the model.  
 * For the `subpillars` and for the `secondary tags` tags, we use tree like multitask learning finetuning the last hidden state differently for each task. We have 13 different subtasks for the `subpillars` model (Humanitarian Conditions, At Risk, Displacement, Covid-19, Humanitarian Access, Impact, Information And Communication, Shock/Event, Capacities & Response, Context, Casualties, Priority Interventions, Priority Needs) and 6 for the secondary tags models (severity, gender_kw, age, specific_needs_groups, affected groups non Displaced affected groups Displaced).  Finally, each task contains different binary classifier heads for different labels.
