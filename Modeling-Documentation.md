@@ -66,10 +66,14 @@ Before using transformers, we tried to train models using [fastext](https://fast
 * **Transformer choosing process**: The transformer had to fulfill some criteria:  
      - <ins>multilingual</ins>: it needs to work for different languages  
      - <ins>good performance</ins>: in order for it to be useful, the model needs to be performant  
-     - <ins>fast predictions</ins>: the main goal of the modelling is to give live predictions to taggers while they are working on tagging. Speed is critical in this case and the faster the model the better.  
-* We chose the transformer [`microsoft/xtremedistil-l6-h256-uncased`](https://huggingface.co/microsoft/xtremedistil-l6-h256-uncased). Here is the model architecture:
-<img src=https://github.com/the-deep/deep-experiments/blob/main/photos/model_architecture.jpg width="400" height="400">  
-
+     - <ins>fast predictions</ins>: the main goal of the modelling is to give live predictions to taggers while 
+they are working on tagging. Speed is critical in this case and the faster the model the better.   
+     - <ins>one endpoint only for deployment</ins>: in order to optimize costs, we want to have one endpoint only for all models and predictions. To do this, we create one custom class containing models and deploy it.  
+* We use the transformer [`microsoft/xtremedistil-l6-h256-uncased`](https://huggingface.co/microsoft/xtremedistil-l6-h256-uncased) as a backbone. We also do multitask learning on some classification tasks using the last hidden states. 
+The general architecture of the endpoint is the following:
+<img src=https://github.com/the-deep/deep-experiments/blob/main/photos/models_final.png width="400" height="400">  
+* We overall train three independent models: one for `sectors`,one for `subpillars` and one for `secondary tags`. The `sectors` is trained without multitask learning on different data (we don't train on entries containing the `Cross` tag because it can false the model.  
+* For the `subpillars` and for the `secondary tags` tags,
 #### iii) metrics
 * We want to understand the models' performances for predicted tags as well as not predicted tags. For this purpose, we use the following metrics:  
 &emsp; i) [f1 score](https://en.wikipedia.org/wiki/F-score):  
